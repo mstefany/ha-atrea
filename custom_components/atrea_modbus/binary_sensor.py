@@ -6,6 +6,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
+from atrea_modbus.rd5 import AtreaRD5, Cooling, PrimaryHeating
 from homeassistant.components.binary_sensor import (
     BinarySensorDeviceClass,
     BinarySensorEntity,
@@ -17,7 +18,6 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import AtreaConfigEntry
 from .entity import AtreaEntity, AtreaEntityDescription
-from .vendor.atrea_modbus.rd5 import AtreaRD5, Cooling, PrimaryHeating
 
 # The coordinators fetch the data; the entities only read it.
 PARALLEL_UPDATES = 0

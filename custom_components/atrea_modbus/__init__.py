@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from modbus_connection import ModbusTcpParams
 
+from atrea_modbus.rd5 import AtreaRD5
 from homeassistant.components.modbus import async_get_unit
 from homeassistant.const import CONF_HOST, CONF_PORT, Platform
 from homeassistant.core import HomeAssistant
@@ -15,7 +16,6 @@ from .coordinator import (
     AtreaReadingsCoordinator,
     AtreaRuntimeData,
 )
-from .vendor.atrea_modbus.rd5 import AtreaRD5
 
 PLATFORMS = [
     Platform.BINARY_SENSOR,

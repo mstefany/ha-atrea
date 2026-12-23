@@ -8,9 +8,7 @@ rules:
   common-modules: done
   config-flow-test-coverage: done
   config-flow: done
-  dependency-transparency:
-    status: todo
-    comment: The atrea-modbus library is copied into the integration. It is not on PyPI yet.
+  dependency-transparency: done
   docs-actions:
     status: exempt
     comment: The integration does not register actions.

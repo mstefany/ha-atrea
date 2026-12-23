@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
+from atrea_modbus.rd5 import AtreaRD5
 from homeassistant.components.button import ButtonEntity, ButtonEntityDescription
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
@@ -12,7 +13,6 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import AtreaConfigEntry
 from .entity import AtreaEntity, AtreaEntityDescription
-from .vendor.atrea_modbus.rd5 import AtreaRD5
 
 PARALLEL_UPDATES = 1
 

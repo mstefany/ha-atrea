@@ -5,6 +5,12 @@ from __future__ import annotations
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
+from atrea_modbus.rd5 import (
+    MAX_STORAGE_TEMPERATURE,
+    MIN_STORAGE_TEMPERATURE,
+    AtreaRD5,
+    FanRegulation,
+)
 from homeassistant.components.number import (
     NumberDeviceClass,
     NumberEntity,
@@ -17,12 +23,6 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import AtreaConfigEntry
 from .entity import AtreaEntity, AtreaEntityDescription
-from .vendor.atrea_modbus.rd5 import (
-    MAX_STORAGE_TEMPERATURE,
-    MIN_STORAGE_TEMPERATURE,
-    AtreaRD5,
-    FanRegulation,
-)
 
 PARALLEL_UPDATES = 1
 

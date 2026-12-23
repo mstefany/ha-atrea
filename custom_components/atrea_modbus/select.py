@@ -6,6 +6,7 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from enum import IntEnum
 
+from atrea_modbus.rd5 import AtreaRD5, OperatingMode, R5Power, SeasonMode
 from homeassistant.components.select import SelectEntity, SelectEntityDescription
 from homeassistant.const import EntityCategory
 from homeassistant.core import HomeAssistant
@@ -13,7 +14,6 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import AtreaConfigEntry
 from .entity import AtreaEntity, AtreaEntityDescription, enum_options, option_slug
-from .vendor.atrea_modbus.rd5 import AtreaRD5, OperatingMode, R5Power, SeasonMode
 
 PARALLEL_UPDATES = 1
 

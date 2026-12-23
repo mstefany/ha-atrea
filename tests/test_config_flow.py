@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from atrea_modbus.rd5.identity import SERIAL_LENGTH
 from modbus_connection import ModbusTimeoutError
 from modbus_connection.mock import MockModbusUnit
 from pytest_homeassistant.common import MockConfigEntry
@@ -10,9 +11,6 @@ from custom_components.atrea_modbus.const import (
     CONF_CLIMATE_SETS_SEASON,
     CONF_INDOOR_TEMPERATURE_ENTITY,
     DOMAIN,
-)
-from custom_components.atrea_modbus.vendor.atrea_modbus.rd5.identity import (
-    SERIAL_LENGTH,
 )
 from homeassistant.config_entries import (
     SOURCE_RECONFIGURE,

@@ -14,6 +14,14 @@ from __future__ import annotations
 
 from typing import Any
 
+from atrea_modbus.rd5 import (
+    MAX_TEMPERATURE,
+    MIN_TEMPERATURE,
+    R5_POWER_LEVELS,
+    OperatingMode,
+    R5Power,
+    SeasonMode,
+)
 from homeassistant.components.climate import (
     ATTR_HVAC_MODE,
     ClimateEntity,
@@ -29,14 +37,6 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from .const import CONF_CLIMATE_SETS_SEASON, DOMAIN
 from .coordinator import AtreaConfigEntry, AtreaRuntimeData
 from .entity import AtreaEntity, AtreaEntityDescription, option_slug
-from .vendor.atrea_modbus.rd5 import (
-    MAX_TEMPERATURE,
-    MIN_TEMPERATURE,
-    R5_POWER_LEVELS,
-    OperatingMode,
-    R5Power,
-    SeasonMode,
-)
 
 PARALLEL_UPDATES = 1
 

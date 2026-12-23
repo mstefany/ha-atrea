@@ -10,6 +10,7 @@ import logging
 from modbus_connection import ModbusError
 from modbus_connection.model import UpdateReport
 
+from atrea_modbus.rd5 import READINGS, AtreaRD5, IndoorTemperatureSource
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_UNAVAILABLE, STATE_UNKNOWN, UnitOfTemperature
 from homeassistant.core import (
@@ -31,7 +32,6 @@ from .const import (
     DOMAIN,
     MANUFACTURER,
 )
-from .vendor.atrea_modbus.rd5 import READINGS, AtreaRD5, IndoorTemperatureSource
 
 _LOGGER = logging.getLogger(__name__)
 

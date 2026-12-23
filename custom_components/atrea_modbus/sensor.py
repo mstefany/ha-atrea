@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 
+from atrea_modbus.rd5 import AtreaRD5, ForcedState, OperatingMode, Season
 from homeassistant.components.sensor import (
     SensorDeviceClass,
     SensorEntity,
@@ -22,7 +23,6 @@ from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .coordinator import AtreaConfigEntry
 from .entity import AtreaEntity, AtreaEntityDescription, enum_options, option_slug
-from .vendor.atrea_modbus.rd5 import AtreaRD5, ForcedState, OperatingMode, Season
 
 # The coordinators fetch the data; the entities only read it.
 PARALLEL_UPDATES = 0

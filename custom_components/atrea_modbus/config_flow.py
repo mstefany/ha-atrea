@@ -7,6 +7,7 @@ from typing import Any
 from modbus_connection import ModbusError, ModbusTcpParams
 import probatio
 
+from atrea_modbus.rd5 import AtreaRD5
 from homeassistant.components.modbus import async_get_temporary_unit
 from homeassistant.config_entries import (
     ConfigEntry,
@@ -35,7 +36,6 @@ from .const import (
     DOMAIN,
     UNIT_ID,
 )
-from .vendor.atrea_modbus.rd5 import AtreaRD5
 
 STEP_USER_DATA_SCHEMA = probatio.Schema(
     {

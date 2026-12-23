@@ -196,11 +196,12 @@ and run `python script/gen_translations.py`.
 
 ## Develop
 
-The device library is copied into `custom_components/atrea_modbus/vendor`. Do not
-edit the copy. Change the library and run:
+The register map of the unit lives in the
+[atrea-modbus](https://github.com/mstefany/atrea-modbus) library, on PyPI. To
+change it, release the library, then raise its version in `manifest.json` and
+`requirements_test.txt`.
 
 ```bash
-python script/vendor.py            # copy ../atrea-modbus into the integration
 python script/gen_translations.py  # write translations/*.json from script/i18n
 sh script/test.sh                  # lint and test in a Python container
 ```

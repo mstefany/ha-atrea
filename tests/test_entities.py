@@ -5,6 +5,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 from unittest.mock import patch
 
+from atrea_modbus.rd5 import OperatingMode
 from modbus_connection import IllegalDataAddressError, ModbusTimeoutError
 from modbus_connection.mock import MockModbusUnit
 import pytest
@@ -14,7 +15,6 @@ from custom_components.atrea_modbus.const import CONF_CLIMATE_SETS_SEASON, DOMAI
 from custom_components.atrea_modbus.diagnostics import (
     async_get_config_entry_diagnostics,
 )
-from custom_components.atrea_modbus.vendor.atrea_modbus.rd5 import OperatingMode
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
