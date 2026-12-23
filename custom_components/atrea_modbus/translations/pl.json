@@ -11,6 +11,16 @@
           "host": "Nazwa hosta lub adres IP centrali.",
           "port": "Port Modbus TCP centrali."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Nazwa hosta lub adres IP centrali.",
+          "port": "Port Modbus TCP centrali."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Urządzenie odpowiada, ale nie jak centrala Atrea ze sterowaniem RD5."
     },
     "abort": {
-      "already_configured": "Urządzenie jest już skonfigurowane"
+      "already_configured": "Urządzenie jest już skonfigurowane",
+      "wrong_unit": "Pod tym adresem znajduje się inna centrala. Dodaj ją jako nową."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Encja klimatu może zmieniać sezon"
         },
         "data_description": {
+          "indoor_temperature_entity": "Wartość czujnika jest wysyłana do centrali. Pozostaw puste, aby nic nie wysyłać.",
+          "outdoor_temperature_entity": "Wartość czujnika jest wysyłana do centrali. Pozostaw puste, aby nic nie wysyłać.",
           "climate_sets_season": "Wyłączone: encja klimatu tylko włącza i wyłącza centralę; sezon zmieniaj encją wyboru „Sezon”. Włączone: „grzanie”, „chłodzenie” i „grzanie/chłodzenie” ustawiają sezon grzewczy, sezon niegrzewczy i T-ODA, również na polecenie asystenta głosowego lub automatyzacji."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Centrala nie przyjęła zmiany: {error}"
+    },
+    "update_failed": {
+      "message": "Centrala nie odpowiedziała: {error}"
     }
   },
   "entity": {

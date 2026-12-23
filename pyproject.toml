@@ -1,12 +1,21 @@
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+# Let Home Assistant install its httpx alias before respx is imported.
+addopts = "-p no:respx"
+pythonpath = ["."]
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["custom_components/atrea_modbus"]
+# A copy of the atrea-modbus library, tested in that repository.
+omit = ["custom_components/atrea_modbus/vendor/*"]
 
 [tool.ruff]
 # Python 3.13 keeps the bracketed "except (A, B):" form; the code also runs on 3.14.
 target-version = "py313"
 # A copy of the atrea-modbus library, checked in that repository.
-extend-exclude = ["custom_components/atrea/vendor"]
+extend-exclude = ["custom_components/atrea_modbus/vendor"]
 
 [tool.ruff.lint.isort]
 # The import order of Home Assistant core.

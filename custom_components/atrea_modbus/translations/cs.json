@@ -11,6 +11,16 @@
           "host": "Název nebo IP adresa jednotky.",
           "port": "Port Modbus TCP jednotky."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Hostitel",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Název nebo IP adresa jednotky.",
+          "port": "Port Modbus TCP jednotky."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Zařízení odpovídá, ale ne jako jednotka Atrea s regulací RD5."
     },
     "abort": {
-      "already_configured": "Zařízení je již nastaveno"
+      "already_configured": "Zařízení je již nastaveno",
+      "wrong_unit": "Na této adrese je jiná jednotka. Přidejte ji jako novou."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Klimatizační entita může měnit sezónu"
         },
         "data_description": {
+          "indoor_temperature_entity": "Hodnota čidla se posílá jednotce. Nechte prázdné, pokud nechcete posílat nic.",
+          "outdoor_temperature_entity": "Hodnota čidla se posílá jednotce. Nechte prázdné, pokud nechcete posílat nic.",
           "climate_sets_season": "Vypnuto: klimatizační entita jednotku jen zapíná a vypíná; sezónu měňte volbou sezóny. Zapnuto: Vytápění, Chlazení a Vytápění/Chlazení nastaví topnou sezónu, netopnou sezónu a T-ODA, i na pokyn hlasového asistenta nebo automatizace."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Jednotka změnu nepřijala: {error}"
+    },
+    "update_failed": {
+      "message": "Jednotka neodpověděla: {error}"
     }
   },
   "entity": {

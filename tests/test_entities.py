@@ -2,12 +2,19 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+from unittest.mock import patch
+
 from modbus_connection import IllegalDataAddressError, ModbusTimeoutError
 from modbus_connection.mock import MockModbusUnit
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.atrea.const import CONF_CLIMATE_SETS_SEASON, DOMAIN
+from custom_components.atrea_modbus.const import CONF_CLIMATE_SETS_SEASON, DOMAIN
+from custom_components.atrea_modbus.diagnostics import (
+    async_get_config_entry_diagnostics,
+)
+from custom_components.atrea_modbus.vendor.atrea_modbus.rd5 import OperatingMode
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers import device_registry as dr
@@ -310,11 +317,266 @@ async def test_room_temperature_is_sent_to_the_unit(
     assert writes == []
 
 
+async def test_outdoor_temperature_is_sent_in_celsius(
+    hass: HomeAssistant, unit: MockModbusUnit, entry: MockConfigEntry
+) -> None:
+    fahrenheit = {"unit_of_measurement": "°F", "device_class": "temperature"}
+    hass.states.async_set("sensor.outdoor", "50.0", fahrenheit)
+    hass.config_entries.async_update_entry(
+        entry, options={"outdoor_temperature_entity": "sensor.outdoor"}
+    )
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    readings = entry.runtime_data.readings
+    bms = entry.runtime_data.device.bms_temperatures
+    with (
+        patch.object(
+            type(entry.runtime_data.device.configuration),
+            "outdoor_temperature_from_bms",
+            True,
+        ),
+        patch.object(bms, "write") as write,
+    ):
+        await readings.async_refresh()
+        write.assert_awaited_once_with("outdoor_air", 10.0)
+
+        # Neither a text nor a value outside the range of the unit is sent.
+        write.reset_mock()
+        for value in ("warm", "nan", "999"):
+            hass.states.async_set("sensor.outdoor", value, fahrenheit)
+            await readings.async_refresh()
+        hass.states.async_remove("sensor.outdoor")
+        await readings.async_refresh()
+        write.assert_not_awaited()
+
+
+async def test_failing_send_is_logged_once(
+    hass: HomeAssistant,
+    entry: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level("INFO")
+    hass.states.async_set("sensor.room", "21.0", {"unit_of_measurement": "°C"})
+    hass.config_entries.async_update_entry(
+        entry, options={"indoor_temperature_entity": "sensor.room"}
+    )
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    runtime_data = entry.runtime_data
+    with patch.object(
+        runtime_data.device.bms_temperatures, "write", side_effect=ModbusTimeoutError()
+    ):
+        await runtime_data.readings.async_refresh()
+        await runtime_data.readings.async_refresh()
+    assert caplog.text.count("could not send a temperature") == 1
+    # The readings themselves did not fail.
+    assert state(hass, CLIMATE) == "heat"
+    await runtime_data.readings.async_refresh()
+    assert caplog.text.count("temperatures are sent to the unit again") == 1
+
+
+async def test_changed_options_apply_at_once(
+    hass: HomeAssistant, loaded: MockConfigEntry, writes: Writes
+) -> None:
+    hass.states.async_set("sensor.room", "21.0", {"unit_of_measurement": "°C"})
+    result = await hass.config_entries.options.async_init(loaded.entry_id)
+    await hass.config_entries.options.async_configure(
+        result["flow_id"],
+        {"indoor_temperature_entity": "sensor.room", CONF_CLIMATE_SETS_SEASON: True},
+    )
+    await hass.async_block_till_done()
+    assert ("holding", 10214, [210]) in writes
+    assert "cool" in hass.states.get(CLIMATE).attributes["hvac_modes"]
+
+
+async def test_unit_that_goes_silent_and_comes_back(
+    hass: HomeAssistant,
+    loaded: MockConfigEntry,
+    unit: MockModbusUnit,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    readings = loaded.runtime_data.readings
+    unit.fail_requests(ModbusTimeoutError())
+    await readings.async_refresh()
+    await readings.async_refresh()
+    await hass.async_block_till_done()
+    assert state(hass, CLIMATE) == "unavailable"
+    errors = [record for record in caplog.records if record.levelname == "ERROR"]
+    assert len(errors) == 1
+    assert "The unit did not answer" in errors[0].getMessage()
+
+    unit.fail_requests(None)
+    await readings.async_refresh()
+    await hass.async_block_till_done()
+    assert state(hass, CLIMATE) == "heat"
+
+
+async def test_failing_part_is_logged_once(
+    hass: HomeAssistant,
+    loaded: MockConfigEntry,
+    unit: MockModbusUnit,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    caplog.set_level("INFO")
+    readings = loaded.runtime_data.readings
+    unit.fail_read(11100, IllegalDataAddressError(), register_type="discrete")
+    await readings.async_refresh()
+    await readings.async_refresh()
+    assert caplog.text.count("alarms failed to refresh") == 1
+    unit.fail_read(11100, None, register_type="discrete")
+    await readings.async_refresh()
+    assert caplog.text.count("alarms is available again") == 1
+
+
+async def test_refused_write_raises(
+    hass: HomeAssistant, loaded: MockConfigEntry, unit: MockModbusUnit
+) -> None:
+    unit.fail_write(12925, IllegalDataAddressError())
+    with pytest.raises(HomeAssistantError) as error:
+        await call(
+            hass,
+            "number",
+            "set_value",
+            f"number.{P}_heat_storage_top_target_temperature",
+            value=50,
+        )
+    assert error.value.translation_key == "write_failed"
+
+
+async def test_fan_mode_and_combined_temperature_call(
+    hass: HomeAssistant, loaded: MockConfigEntry, writes: Writes
+) -> None:
+    await call(hass, "climate", "set_fan_mode", CLIMATE, fan_mode="min_max")
+    assert hass.states.get(CLIMATE).attributes["fan_mode"] == "min_max"
+    await call(hass, "climate", "turn_off", CLIMATE)
+    assert state(hass, CLIMATE) == "off"
+    # A temperature with an HVAC mode switches the unit on as well.
+    writes.clear()
+    await call(
+        hass,
+        "climate",
+        "set_temperature",
+        CLIMATE,
+        temperature=20,
+        hvac_mode="heat",
+    )
+    assert writes == [("holding", 10709, [3]), ("holding", 10710, [200])]
+
+
+async def test_switching_on_when_the_last_mode_is_not_accepted(
+    hass: HomeAssistant, loaded: MockConfigEntry, writes: Writes
+) -> None:
+    await call(hass, "climate", "turn_off", CLIMATE)
+    writes.clear()
+    with (
+        patch.object(
+            type(loaded.runtime_data.device), "available_modes", (OperatingMode.OFF,)
+        ),
+        patch.object(loaded.runtime_data.device, "async_set_mode") as set_mode,
+    ):
+        await call(hass, "climate", "turn_on", CLIMATE)
+    set_mode.assert_awaited_once_with(OperatingMode.VENTILATION)
+
+
+@pytest.mark.parametrize(
+    ("outputs", "action"),
+    [
+        ({"sc_relay": True}, "cooling"),
+        ({"yv2": True}, "heating"),
+        ({"m1": 5.0}, "fan"),
+        ({"m1": 0.5}, "idle"),
+    ],
+)
+async def test_hvac_action(
+    hass: HomeAssistant,
+    loaded: MockConfigEntry,
+    outputs: dict[str, float | bool],
+    action: str,
+) -> None:
+    quiet = dict.fromkeys(("sc_relay", "yv2", "sa2", "se", "oc1", "m1", "m2"))
+    device = loaded.runtime_data.device
+    with patch.object(device, "outputs", SimpleNamespace(**quiet | outputs)):
+        loaded.runtime_data.readings.async_update_listeners()
+        assert hass.states.get(CLIMATE).attributes["hvac_action"] == action
+
+
+async def test_values_the_unit_does_not_give(
+    hass: HomeAssistant, unit: MockModbusUnit, loaded: MockConfigEntry
+) -> None:
+    # Not an operating mode, not a season mode, not a known forced state.
+    device = loaded.runtime_data.device
+    control = SimpleNamespace(
+        requested_mode=None,
+        requested_temperature=None,
+        requested_power=None,
+        mode=None,
+        forced_state=999,
+        follows_schedule=None,
+    )
+    with (
+        patch.object(device, "control", control),
+        patch.object(type(device), "r5_power", None),
+    ):
+        loaded.runtime_data.readings.async_update_listeners()
+        assert state(hass, CLIMATE) == "unknown"
+        assert state(hass, f"sensor.{P}_forced_state") == "unknown"
+        assert state(hass, f"sensor.{P}_current_operating_mode") == "unknown"
+        control.forced_state = None
+        control.requested_mode = OperatingMode.OFF
+        loaded.runtime_data.readings.async_update_listeners()
+        assert state(hass, f"sensor.{P}_forced_state") == "unknown"
+        assert hass.states.get(CLIMATE).attributes["preset_mode"] is None
+
+
+async def test_no_part_of_the_unit_answers(
+    hass: HomeAssistant, loaded: MockConfigEntry
+) -> None:
+    readings = loaded.runtime_data.readings
+    report = SimpleNamespace(updated=set(), failed={"sensors": ModbusTimeoutError()})
+    with patch.object(readings, "_poll", return_value=report):
+        await readings.async_refresh()
+    assert not readings.last_update_success
+    assert readings.last_exception.translation_key == "update_failed"
+    assert state(hass, CLIMATE) == "unavailable"
+
+
+async def test_temperature_call_does_not_change_the_season(
+    hass: HomeAssistant, loaded: MockConfigEntry, writes: Writes
+) -> None:
+    with pytest.raises(ServiceValidationError):
+        await call(
+            hass,
+            "climate",
+            "set_temperature",
+            CLIMATE,
+            temperature=20,
+            hvac_mode="cool",
+        )
+    assert writes == []
+
+
+async def test_stopped_unit_has_the_action_off(
+    hass: HomeAssistant, loaded: MockConfigEntry, writes: Writes
+) -> None:
+    await call(hass, "climate", "turn_off", CLIMATE)
+    quiet = SimpleNamespace(m1=0, m2=0)
+    with patch.object(loaded.runtime_data.device, "outputs", quiet):
+        loaded.runtime_data.readings.async_update_listeners()
+        assert hass.states.get(CLIMATE).attributes["hvac_action"] == "off"
+
+
+async def test_diagnostics_of_a_silent_unit(
+    hass: HomeAssistant, loaded: MockConfigEntry, unit: MockModbusUnit
+) -> None:
+    unit.fail_requests(ModbusTimeoutError())
+    result = await async_get_config_entry_diagnostics(hass, loaded)
+    assert result["registers"] is None
+    assert result["read_error"]
+
+
 async def test_diagnostics_leave_the_production_number_out(
     hass: HomeAssistant, loaded: MockConfigEntry
 ) -> None:
-    from custom_components.atrea.diagnostics import async_get_config_entry_diagnostics
-
     result = await async_get_config_entry_diagnostics(hass, loaded)
     assert result["firmware"] == "2.03.41"
     assert 12300 not in result["registers"]["holding"]

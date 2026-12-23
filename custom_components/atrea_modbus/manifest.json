@@ -1,9 +1,10 @@
 {
-  "domain": "atrea",
-  "name": "Atrea",
+  "domain": "atrea_modbus",
+  "name": "Atrea Modbus",
   "categories": ["climate.fans_ventilation"],
   "codeowners": ["@mstefany"],
   "config_flow": true,
+  "connectivity": ["modbus"],
   "dependencies": ["modbus"],
   "documentation": "https://github.com/mstefany/ha-atrea",
   "integration_type": "device",

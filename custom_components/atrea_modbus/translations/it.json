@@ -11,6 +11,16 @@
           "host": "Il nome host o l'indirizzo IP dell'unità.",
           "port": "La porta Modbus TCP dell'unità."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host",
+          "port": "Porta"
+        },
+        "data_description": {
+          "host": "Il nome host o l'indirizzo IP dell'unità.",
+          "port": "La porta Modbus TCP dell'unità."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Il dispositivo risponde, ma non come un'unità Atrea con regolazione RD5."
     },
     "abort": {
-      "already_configured": "Il dispositivo è già configurato"
+      "already_configured": "Il dispositivo è già configurato",
+      "wrong_unit": "A questo indirizzo c'è un'altra unità. Aggiungila come nuova unità."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "L'entità clima può cambiare la stagione"
         },
         "data_description": {
+          "indoor_temperature_entity": "Il valore del sensore viene inviato all'unità. Lascia vuoto per non inviare nulla.",
+          "outdoor_temperature_entity": "Il valore del sensore viene inviato all'unità. Lascia vuoto per non inviare nulla.",
           "climate_sets_season": "Disattivato: l'entità clima si limita ad accendere e spegnere l'unità; cambia la stagione con la selezione «Stagione». Attivato: Riscaldamento, Freddo e Caldo/Freddo impostano la stagione di riscaldamento, la stagione senza riscaldamento e T-ODA, anche su richiesta di un assistente vocale o di un'automazione."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "L'unità non ha accettato la modifica: {error}"
+    },
+    "update_failed": {
+      "message": "L'unità non ha risposto: {error}"
     }
   },
   "entity": {

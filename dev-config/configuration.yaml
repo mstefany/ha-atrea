@@ -31,5 +31,5 @@ template:
 logger:
   default: warning
   logs:
-    custom_components.atrea: debug
+    custom_components.atrea_modbus: debug
     modbus_connection: info

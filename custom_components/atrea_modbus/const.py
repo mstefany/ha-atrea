@@ -2,7 +2,7 @@
 
 from datetime import timedelta
 
-DOMAIN = "atrea"
+DOMAIN = "atrea_modbus"
 MANUFACTURER = "Atrea"
 
 DEFAULT_PORT = 502

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- A heat exchanger with two crossing air streams. Drawn for this project; not a logo of ATREA s.r.o. -->
+  <rect width="512" height="512" rx="112" fill="#17415c"/>
+  <rect x="146" y="146" width="220" height="220" rx="26" transform="rotate(45 256 256)" fill="#f3f7fa"/>
+  <g fill="none" stroke-width="40" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M92 420 L406 106 M318 92 H420 V194" stroke="#f3f7fa" stroke-width="68"/>
+    <path d="M92 420 L406 106 M318 92 H420 V194" stroke="#f08a24"/>
+    <path d="M92 92 L406 406 M420 318 V420 H318" stroke="#f3f7fa" stroke-width="68"/>
+    <path d="M92 92 L406 406 M420 318 V420 H318" stroke="#2f9fe0"/>
+  </g>
+</svg>

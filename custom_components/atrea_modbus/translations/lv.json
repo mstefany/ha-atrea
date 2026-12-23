@@ -11,6 +11,16 @@
           "host": "Iekārtas saimniekdatora nosaukums vai IP adrese.",
           "port": "Iekārtas Modbus TCP ports."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Saimniekdators",
+          "port": "Ports"
+        },
+        "data_description": {
+          "host": "Iekārtas saimniekdatora nosaukums vai IP adrese.",
+          "port": "Iekārtas Modbus TCP ports."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Ierīce atbild, bet ne kā Atrea iekārta ar RD5 vadību."
     },
     "abort": {
-      "already_configured": "Ierīce jau ir konfigurēta"
+      "already_configured": "Ierīce jau ir konfigurēta",
+      "wrong_unit": "Šajā adresē ir cita iekārta. Pievienojiet to kā jaunu."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Klimata vienība var mainīt sezonu"
         },
         "data_description": {
+          "indoor_temperature_entity": "Sensora vērtība tiek nosūtīta iekārtai. Atstājiet tukšu, lai neko nesūtītu.",
+          "outdoor_temperature_entity": "Sensora vērtība tiek nosūtīta iekārtai. Atstājiet tukšu, lai neko nesūtītu.",
           "climate_sets_season": "Izslēgts: klimata vienība tikai ieslēdz un izslēdz iekārtu; sezonu mainiet ar vienību „Sezona”. Ieslēgts: „Sildīšana”, „Dzesēšana” un „Sildīšana/Dzesēšana” iestata apkures sezonu, režīmu ārpus apkures sezonas un T-ODA, arī tad, ja to pieprasa balss asistents vai automatizācija."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Iekārta nepieņēma izmaiņas: {error}"
+    },
+    "update_failed": {
+      "message": "Iekārta neatbildēja: {error}"
     }
   },
   "entity": {

@@ -1,4 +1,4 @@
-"""Write custom_components/atrea/translations/*.json.
+"""Write custom_components/atrea_modbus/translations/*.json.
 
 English is the source and lives in this file. Every other language is a flat
 file script/i18n/<language>.json: one key per text, for example
@@ -23,7 +23,7 @@ import sys
 from typing import Any
 
 ROOT = Path(__file__).parent.parent
-OUT = ROOT / "custom_components" / "atrea" / "translations"
+OUT = ROOT / "custom_components" / "atrea_modbus" / "translations"
 I18N = Path(__file__).parent / "i18n"
 
 
@@ -106,23 +106,34 @@ def name(text: str, **extra: Any) -> dict[str, Any]:
     return {"name": text, **extra}
 
 
+ADDRESS: dict[str, Any] = {
+    "data": {"host": "Host", "port": "Port"},
+    "data_description": {
+        "host": "The hostname or IP address of the unit.",
+        "port": "The Modbus TCP port of the unit.",
+    },
+}
+SENT_TO_UNIT = (
+    "The value of the sensor is sent to the unit. Leave empty to send nothing."
+)
+
 TREE: dict[str, Any] = {
     "config": {
         "step": {
             "user": {
                 "description": "Enable Modbus TCP on the unit first: service parameter 3.15.1.",
-                "data": {"host": "Host", "port": "Port"},
-                "data_description": {
-                    "host": "The hostname or IP address of the unit.",
-                    "port": "The Modbus TCP port of the unit.",
-                },
-            }
+                **ADDRESS,
+            },
+            "reconfigure": ADDRESS,
         },
         "error": {
             "cannot_connect": "Failed to connect: {error}",
             "not_rd5": "The device answers, but not like an Atrea unit with RD5 control.",
         },
-        "abort": {"already_configured": "Device is already configured"},
+        "abort": {
+            "already_configured": "Device is already configured",
+            "wrong_unit": "Another unit is at this address. Add it as a new one.",
+        },
     },
     "options": {
         "step": {
@@ -134,6 +145,8 @@ TREE: dict[str, Any] = {
                     "climate_sets_season": "Climate entity can change the season",
                 },
                 "data_description": {
+                    "indoor_temperature_entity": SENT_TO_UNIT,
+                    "outdoor_temperature_entity": SENT_TO_UNIT,
                     "climate_sets_season": "Off: the climate entity switches the unit on and off only; change the season with the season select. On: heat, cool and heat/cool set the heating season, the non-heating season and T-ODA, also when a voice assistant or an automation asks.",
                 },
             }
@@ -144,6 +157,7 @@ TREE: dict[str, Any] = {
             "message": "The climate entity does not change the season. Use the season select, or allow it in the integration options."
         },
         "write_failed": {"message": "The unit did not accept the change: {error}"},
+        "update_failed": {"message": "The unit did not answer: {error}"},
     },
     "entity": {
         "climate": {

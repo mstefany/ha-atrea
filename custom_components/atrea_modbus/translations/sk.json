@@ -11,6 +11,16 @@
           "host": "Názov alebo IP adresa jednotky.",
           "port": "Port Modbus TCP jednotky."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Hostiteľ",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Názov alebo IP adresa jednotky.",
+          "port": "Port Modbus TCP jednotky."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Zariadenie odpovedá, ale nie ako jednotka Atrea s reguláciou RD5."
     },
     "abort": {
-      "already_configured": "Zariadenie už je nakonfigurované"
+      "already_configured": "Zariadenie už je nakonfigurované",
+      "wrong_unit": "Na tejto adrese je iná jednotka. Pridajte ju ako novú."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Klimatizačná entita môže meniť sezónu"
         },
         "data_description": {
+          "indoor_temperature_entity": "Hodnota snímača sa posiela jednotke. Nechajte prázdne, ak nechcete posielať nič.",
+          "outdoor_temperature_entity": "Hodnota snímača sa posiela jednotke. Nechajte prázdne, ak nechcete posielať nič.",
           "climate_sets_season": "Vypnuté: klimatizačná entita jednotku iba zapína a vypína; sezónu meňte voľbou sezóny. Zapnuté: Kúrenie, Chladenie a Vykurovanie / Chladenie nastavia vykurovaciu sezónu, nevykurovaciu sezónu a T-ODA, aj na pokyn hlasového asistenta alebo automatizácie."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Jednotka zmenu neprijala: {error}"
+    },
+    "update_failed": {
+      "message": "Jednotka neodpovedala: {error}"
     }
   },
   "entity": {

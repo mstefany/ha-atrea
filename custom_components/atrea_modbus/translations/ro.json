@@ -11,6 +11,16 @@
           "host": "Numele de gazdă sau adresa IP a unității.",
           "port": "Portul Modbus TCP al unității."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Gazdă",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Numele de gazdă sau adresa IP a unității.",
+          "port": "Portul Modbus TCP al unității."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Dispozitivul răspunde, dar nu ca o unitate Atrea cu sistem de control RD5."
     },
     "abort": {
-      "already_configured": "Dispozitivul a fost configurat deja"
+      "already_configured": "Dispozitivul a fost configurat deja",
+      "wrong_unit": "La această adresă se află o altă unitate. Adăugați-o ca unitate nouă."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Entitatea de climatizare poate schimba sezonul"
         },
         "data_description": {
+          "indoor_temperature_entity": "Valoarea senzorului este trimisă unității. Lăsați gol pentru a nu trimite nimic.",
+          "outdoor_temperature_entity": "Valoarea senzorului este trimisă unității. Lăsați gol pentru a nu trimite nimic.",
           "climate_sets_season": "Oprit: entitatea de climatizare doar pornește și oprește unitatea; schimbați sezonul din selecția „Sezon”. Pornit: Încălzire, Răcire și Încălzire / Răcire setează sezonul de încălzire, sezonul fără încălzire și T-ODA, inclusiv la cererea unui asistent vocal sau a unei automatizări."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Unitatea nu a acceptat modificarea: {error}"
+    },
+    "update_failed": {
+      "message": "Unitatea nu a răspuns: {error}"
     }
   },
   "entity": {

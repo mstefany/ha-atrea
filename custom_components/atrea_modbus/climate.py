@@ -40,8 +40,6 @@ from .vendor.atrea_modbus.rd5 import (
 
 PARALLEL_UPDATES = 1
 
-_NATIVE_NAMES = hasattr(ClimateEntity, "native_temperature_unit")
-
 SEASON_TO_HVAC = {
     SeasonMode.HEATING: HVACMode.HEAT,
     SeasonMode.NON_HEATING: HVACMode.COOL,
@@ -70,6 +68,7 @@ class AtreaClimate(AtreaEntity, ClimateEntity):
     """The unit as a climate entity."""
 
     _attr_translation_key = "unit"
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_min_temp = MIN_TEMPERATURE
     _attr_max_temp = MAX_TEMPERATURE
     _attr_target_temperature_step = 0.5
@@ -112,24 +111,15 @@ class AtreaClimate(AtreaEntity, ClimateEntity):
             return self._last_mode
         return OperatingMode.VENTILATION
 
-    def _current_temperature(self) -> float | None:
+    @property
+    def native_current_temperature(self) -> float | None:
         """The room temperature the unit regulates to."""
         return self.device.sensors.indoor_air
 
-    def _target_temperature(self) -> float | None:
+    @property
+    def native_target_temperature(self) -> float | None:
         """The requested temperature."""
         return self.device.control.requested_temperature
-
-    # Home Assistant 2026.11 renamed these three; it warns about the old names
-    # and earlier releases do not know the new ones.
-    if _NATIVE_NAMES:
-        _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
-        native_current_temperature = property(_current_temperature)
-        native_target_temperature = property(_target_temperature)
-    else:
-        _attr_temperature_unit = UnitOfTemperature.CELSIUS
-        current_temperature = property(_current_temperature)
-        target_temperature = property(_target_temperature)
 
     @property
     def hvac_mode(self) -> HVACMode | None:

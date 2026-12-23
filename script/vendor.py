@@ -1,7 +1,7 @@
 """Copy the atrea-modbus library into the integration.
 
 A custom integration may carry its device library inside itself. Until
-atrea-modbus is on PyPI, this keeps the integration installable from HACS.
+atrea-modbus is on PyPI, this keeps the integration installable from the Marketplace.
 Run: python script/vendor.py [path to the atrea-modbus repository]
 """
 
@@ -13,7 +13,7 @@ import sys
 
 ROOT = Path(__file__).parent.parent
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "atrea-modbus"
-TARGET = ROOT / "custom_components" / "atrea" / "vendor"
+TARGET = ROOT / "custom_components" / "atrea_modbus" / "vendor"
 
 package = SOURCE / "src" / "atrea_modbus"
 if not package.is_dir():

@@ -11,6 +11,16 @@
           "host": "Naziv hosta ili IP adresa jedinice.",
           "port": "Modbus TCP port jedinice."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Naziv hosta ili IP adresa jedinice.",
+          "port": "Modbus TCP port jedinice."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Uređaj odgovara, ali ne kao jedinica Atrea s regulacijom RD5."
     },
     "abort": {
-      "already_configured": "Uređaj je već konfiguriran"
+      "already_configured": "Uređaj je već konfiguriran",
+      "wrong_unit": "Na ovoj adresi je druga jedinica. Dodajte je kao novu."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Entitet klime može mijenjati sezonu"
         },
         "data_description": {
+          "indoor_temperature_entity": "Vrijednost senzora šalje se jedinici. Ostavite prazno ako ne želite slati ništa.",
+          "outdoor_temperature_entity": "Vrijednost senzora šalje se jedinici. Ostavite prazno ako ne želite slati ništa.",
           "climate_sets_season": "Isključeno: entitet klime samo uključuje i isključuje jedinicu; sezonu mijenjajte odabirom „Sezona”. Uključeno: Grijanje, Hlađenje i Grijanje/hlađenje postavljaju sezonu grijanja, sezonu bez grijanja i T-ODA, i kada to zatraži glasovni asistent ili automatizacija."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Jedinica nije prihvatila promjenu: {error}"
+    },
+    "update_failed": {
+      "message": "Jedinica nije odgovorila: {error}"
     }
   },
   "entity": {

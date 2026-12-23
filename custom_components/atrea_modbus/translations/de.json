@@ -11,6 +11,16 @@
           "host": "Der Hostname oder die IP-Adresse des Geräts.",
           "port": "Der Modbus-TCP-Port des Geräts."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Der Hostname oder die IP-Adresse des Geräts.",
+          "port": "Der Modbus-TCP-Port des Geräts."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Das Gerät antwortet, aber nicht wie ein Atrea-Gerät mit RD5-Regelung."
     },
     "abort": {
-      "already_configured": "Gerät ist bereits konfiguriert"
+      "already_configured": "Gerät ist bereits konfiguriert",
+      "wrong_unit": "Unter dieser Adresse antwortet ein anderes Gerät. Füge es als neues Gerät hinzu."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Klima-Entität darf die Saison ändern"
         },
         "data_description": {
+          "indoor_temperature_entity": "Der Wert des Sensors wird an das Gerät gesendet. Leer lassen, um nichts zu senden.",
+          "outdoor_temperature_entity": "Der Wert des Sensors wird an das Gerät gesendet. Leer lassen, um nichts zu senden.",
           "climate_sets_season": "Aus: Die Klima-Entität schaltet das Gerät nur ein und aus; die Saison änderst du mit der Auswahl „Saison“. Ein: Heizbetrieb, Kühlbetrieb und Heizen/Kühlen stellen die Heizsaison, die Nichtheizsaison und T-ODA ein, auch wenn ein Sprachassistent oder eine Automatisierung dies anfordert."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Das Gerät hat die Änderung nicht angenommen: {error}"
+    },
+    "update_failed": {
+      "message": "Das Gerät hat nicht geantwortet: {error}"
     }
   },
   "entity": {

@@ -1,4 +1,4 @@
-# Atrea for Home Assistant
+# Atrea Modbus for Home Assistant
 
 A Home Assistant integration for Atrea DUPLEX ventilation units with **RD5**
 control, over Modbus TCP. It is set up from the user interface.
@@ -19,25 +19,64 @@ ATREA s.r.o. See [Trademarks](#trademarks).
   the power, or the temperature.
 - Units with **aMotion** control are not supported: their register map differs.
 
-This integration uses the domain `atrea`, the same as the first one. Remove
-that one before you install this one.
+This integration uses the domain `atrea_modbus`, so it can be installed next to
+the others. Let only one of them control the unit.
 
-## Status
+## Supported units
 
-Alpha. Tested on one DUPLEX RB5 with a heat pump and an integrated heat storage
-tank, firmware 2.03.41.
+- **Supported:** DUPLEX units with **RD5** control and Modbus TCP.
+- **Tested:** one DUPLEX RB5 with a heat pump and an integrated heat storage
+  tank, firmware 2.03.41. Reports about other units are welcome in the
+  [issues](https://github.com/mstefany/ha-atrea/issues).
+- **Not supported:** units with aMotion control.
+
+[Known limitations](#known-limitations) lists what nobody could try yet.
 
 ## Install
 
-1. On the unit, enable service parameter **3.15.1 Modbus TCP**.
-2. Copy `custom_components/atrea` into the `custom_components` folder of
-   your Home Assistant configuration, or add this repository to HACS as a
-   custom repository.
-3. Restart Home Assistant.
-4. Go to **Settings > Devices & services > Add integration**, choose
-   **Atrea**, and enter the address of the unit.
+You need Home Assistant 2026.11 or newer, and a network connection from
+Home Assistant to the unit.
 
-Home Assistant 2026.11 or newer is required.
+1. On the unit, enable service parameter **3.15.1 Modbus TCP**.
+2. Open the repository in the Marketplace and install it:
+
+   [![Open this repository in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=mstefany&repository=ha-atrea&category=integration)
+
+   Without the Marketplace, copy `custom_components/atrea_modbus` into the
+   `custom_components` folder of your configuration, and restart
+   Home Assistant.
+3. Go to **Settings > Devices & services > Add integration** and choose
+   **Atrea Modbus**.
+
+| Field | What to enter |
+| --- | --- |
+| Host | The hostname or IP address of the unit |
+| Port | The Modbus TCP port of the unit, 502 by default |
+
+When the unit gets a new address, choose **Reconfigure** in the menu of the
+integration. The entities and their history stay.
+
+## Options
+
+Choose **Configure** on the integration.
+
+| Option | What it does |
+| --- | --- |
+| Room temperature sensor | The sensor whose value goes to the unit as the room temperature. Empty: nothing is sent |
+| Outdoor temperature sensor | The same for the outdoor temperature |
+| Climate entity can change the season | Off (default): the climate entity only switches the unit off and on. On: heat, cool and heat/cool also set the season |
+
+[Send temperatures to the unit](#send-temperatures-to-the-unit) explains the
+two sensors.
+
+## Remove
+
+1. Go to **Settings > Devices & services > Atrea Modbus**.
+2. Open the menu of the unit and choose **Delete**.
+3. Remove the integration in the Marketplace, and restart Home Assistant.
+
+If the unit takes a temperature from Home Assistant, first set the temperature
+source on the unit back to its own sensor. Otherwise it raises a sensor fault.
 
 ## Entities
 
@@ -54,6 +93,13 @@ Home Assistant 2026.11 or newer is required.
 | Buttons | Reset the filter change interval, reset alarms |
 
 Entities for parts that the unit does not have are not created.
+
+### How the data is updated
+
+The integration polls the unit. It reads temperatures, air flows, modes and
+alarms every 30 seconds, and settings every 5 minutes. After a change from
+Home Assistant it reads the unit again at once. A change on the control panel
+of the unit shows up at the next poll.
 
 ### Changes under the weekly program
 
@@ -85,9 +131,50 @@ the fault for that time.
   them with the **Combine the state of several sensors** helper, and choose
   that sensor.
 
-## Known gaps
+## Example: use photovoltaic surplus
 
-- Zones (zone 1, zone 2, both) are not in Home Assistant yet. The library can
+This automation heats the storage tank while the house exports power. Replace
+the entity IDs with yours. The heater switches are not tried on a real unit yet
+(see [Known limitations](#known-limitations)): watch the unit the first time.
+
+```yaml
+alias: Heat the storage tank with surplus
+triggers:
+  - trigger: numeric_state
+    entity_id: sensor.grid_export_power
+    above: 2500
+    for: "00:05:00"
+    id: surplus
+  - trigger: numeric_state
+    entity_id: sensor.grid_export_power
+    below: 100
+    for: "00:05:00"
+    id: no_surplus
+actions:
+  - action: "switch.turn_{{ 'on' if trigger.id == 'surplus' else 'off' }}"
+    target:
+      entity_id: switch.atrea_duplex_r_5_heat_storage_electric_heater_1
+mode: single
+```
+
+## Troubleshooting
+
+- **Failed to connect:** check that service parameter 3.15.1 is on, and that
+  Home Assistant reaches the unit on port 502.
+- **The device answers, but not like an Atrea unit with RD5 control:** the
+  address belongs to another device, or the unit has aMotion control.
+- **The unit does not take the temperature you send:** its temperature source
+  must be "BMS". Reload the integration after you change it.
+- **The unit shows 127 °C and a sensor fault:** the sensor you send has no
+  value. The fault clears by itself when the value returns.
+
+For an issue, add the diagnostics: open the menu of the integration and choose
+**Download diagnostics**. The file has the registers of the unit, and leaves
+out its production number and its address.
+
+## Known limitations
+
+- Zones (zone 1, zone 2, both) are not in the integration yet. The library can
   request a zone, but the test unit has one zone, so nobody could test it.
 - Tried on the test unit: the modes and power levels, the season, the target
   temperature, the heat storage targets, both reset buttons, sending the room
@@ -109,16 +196,19 @@ and run `python script/gen_translations.py`.
 
 ## Develop
 
-The device library is copied into `custom_components/atrea/vendor`. Do not
+The device library is copied into `custom_components/atrea_modbus/vendor`. Do not
 edit the copy. Change the library and run:
 
 ```bash
 python script/vendor.py            # copy ../atrea-modbus into the integration
 python script/gen_translations.py  # write translations/*.json from script/i18n
-sh script/test.sh                  # run the tests in a Python container
+sh script/test.sh                  # lint and test in a Python container
 ```
 
-GitHub runs the tests, ruff, the HACS check and hassfest on every push.
+GitHub runs the tests, ruff, the HACS check and hassfest on every push. The
+[quality scale](https://contributors.home-assistant.io/core/quality-scale/) of
+Home Assistant has no tiers for custom integrations, but this one follows its
+rules; `custom_components/atrea_modbus/quality_scale.yaml` tracks them.
 
 A separate Home Assistant for development, which shares nothing with your real
 one:
@@ -140,6 +230,6 @@ which units it works with. It is a community project, and it is not
 affiliated with, endorsed by or supported by ATREA s.r.o. Ask for help with
 this integration in the issues of this repository, not at Atrea.
 
-The icon that Home Assistant shows for this integration comes from the
-[Home Assistant brands](https://github.com/home-assistant/brands) repository.
+The icon of this integration was drawn for this project
+(`script/brand/icon.svg`). It is not a logo of ATREA s.r.o.
 All other trademarks belong to their owners.

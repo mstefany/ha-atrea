@@ -65,12 +65,17 @@ class AtreaCoordinator(DataUpdateCoordinator[UpdateReport]):
             report = await self._poll()
         except ModbusError as err:
             raise UpdateFailed(
-                f"The unit did not answer: {str(err) or type(err).__name__}"
+                translation_domain=DOMAIN,
+                translation_key="update_failed",
+                translation_placeholders={"error": str(err) or type(err).__name__},
             ) from err
         if not report.updated:
             errors = list(report.failed.values())
+            cause = (str(errors[0]) or type(errors[0]).__name__) if errors else "-"
             raise UpdateFailed(
-                f"No part of the unit answered: {errors[0] if errors else 'no data'}"
+                translation_domain=DOMAIN,
+                translation_key="update_failed",
+                translation_placeholders={"error": cause},
             )
         for name, cause in report.failed.items():
             if name not in self._failing:
@@ -91,6 +96,7 @@ class AtreaReadingsCoordinator(AtreaCoordinator):
     """Poll the readings, and send the temperatures the unit takes from outside."""
 
     _unwatch: CALLBACK_TYPE | None = None
+    _sending_fails = False
 
     @callback
     def async_watch_sources(self) -> None:
@@ -174,11 +180,17 @@ class AtreaReadingsCoordinator(AtreaCoordinator):
             ):
                 await bms.write("outdoor_air", round(outdoor, 1))
         except (ModbusError, ValueError, OverflowError) as err:
-            _LOGGER.warning(
-                "%s: could not send a temperature to the unit: %s",
-                self.name,
-                str(err) or type(err).__name__,
-            )
+            if not self._sending_fails:
+                self._sending_fails = True
+                _LOGGER.warning(
+                    "%s: could not send a temperature to the unit: %s",
+                    self.name,
+                    str(err) or type(err).__name__,
+                )
+            return
+        if self._sending_fails:
+            self._sending_fails = False
+            _LOGGER.info("%s: temperatures are sent to the unit again", self.name)
 
 
 @dataclass

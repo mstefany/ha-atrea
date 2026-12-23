@@ -1,0 +1,71 @@
+{
+  "entity": {
+    "climate": {
+      "unit": {
+        "default": "mdi:hvac"
+      }
+    },
+    "select": {
+      "operating_mode": {
+        "default": "mdi:hvac"
+      },
+      "power_level": {
+        "default": "mdi:fan"
+      },
+      "season_mode": {
+        "default": "mdi:sun-snowflake-variant"
+      }
+    },
+    "sensor": {
+      "current_mode": {
+        "default": "mdi:hvac",
+        "state": {
+          "off": "mdi:hvac-off"
+        }
+      },
+      "season": {
+        "default": "mdi:sun-snowflake-variant",
+        "state": {
+          "heating": "mdi:snowflake",
+          "non_heating": "mdi:white-balance-sunny"
+        }
+      },
+      "forced_state": {
+        "default": "mdi:cog-play"
+      }
+    },
+    "switch": {
+      "weekly_program": {
+        "default": "mdi:calendar-week"
+      },
+      "electric_heater_1": {
+        "default": "mdi:water-boiler",
+        "state": {
+          "off": "mdi:water-boiler-off"
+        }
+      },
+      "electric_heater_2": {
+        "default": "mdi:water-boiler",
+        "state": {
+          "off": "mdi:water-boiler-off"
+        }
+      }
+    },
+    "number": {
+      "power": {
+        "default": "mdi:fan"
+      },
+      "power_step": {
+        "default": "mdi:fan"
+      }
+    },
+    "button": {
+      "reset_filter_interval": {
+        "default": "mdi:air-filter"
+      },
+      "reset_alarms": {
+        "default": "mdi:bell-off"
+      }
+    }
+  }
+}

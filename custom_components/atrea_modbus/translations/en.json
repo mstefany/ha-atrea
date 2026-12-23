@@ -11,6 +11,16 @@
           "host": "The hostname or IP address of the unit.",
           "port": "The Modbus TCP port of the unit."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Host",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "The hostname or IP address of the unit.",
+          "port": "The Modbus TCP port of the unit."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "The device answers, but not like an Atrea unit with RD5 control."
     },
     "abort": {
-      "already_configured": "Device is already configured"
+      "already_configured": "Device is already configured",
+      "wrong_unit": "Another unit is at this address. Add it as a new one."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Climate entity can change the season"
         },
         "data_description": {
+          "indoor_temperature_entity": "The value of the sensor is sent to the unit. Leave empty to send nothing.",
+          "outdoor_temperature_entity": "The value of the sensor is sent to the unit. Leave empty to send nothing.",
           "climate_sets_season": "Off: the climate entity switches the unit on and off only; change the season with the season select. On: heat, cool and heat/cool set the heating season, the non-heating season and T-ODA, also when a voice assistant or an automation asks."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "The unit did not accept the change: {error}"
+    },
+    "update_failed": {
+      "message": "The unit did not answer: {error}"
     }
   },
   "entity": {

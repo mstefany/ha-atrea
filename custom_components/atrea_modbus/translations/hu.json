@@ -11,6 +11,16 @@
           "host": "Az egység hosztneve vagy IP-címe.",
           "port": "Az egység Modbus TCP portja."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Hoszt",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Az egység hosztneve vagy IP-címe.",
+          "port": "Az egység Modbus TCP portja."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Az eszköz válaszol, de nem úgy, mint egy RD5 vezérlésű Atrea egység."
     },
     "abort": {
-      "already_configured": "Az eszköz már konfigurálva van"
+      "already_configured": "Az eszköz már konfigurálva van",
+      "wrong_unit": "Ezen a címen egy másik egység van. Adja hozzá új egységként."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "A klíma entitás módosíthatja az időszakot"
         },
         "data_description": {
+          "indoor_temperature_entity": "Az érzékelő értékét a rendszer elküldi az egységnek. Hagyja üresen, ha nem kíván semmit küldeni.",
+          "outdoor_temperature_entity": "Az érzékelő értékét a rendszer elküldi az egységnek. Hagyja üresen, ha nem kíván semmit küldeni.",
           "climate_sets_season": "Ki: a klíma entitás csak be- és kikapcsolja az egységet; az időszakot az „Időszak” választóval módosítsa. Be: a Fűtés, a Hűtés és a Fűtés/Hűtés a fűtési időszakot, a nem fűtési időszakot, illetve a T-ODA-t állítja be, akkor is, ha egy hangasszisztens vagy automatizálás kéri."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Az egység nem fogadta el a módosítást: {error}"
+    },
+    "update_failed": {
+      "message": "Az egység nem válaszolt: {error}"
     }
   },
   "entity": {

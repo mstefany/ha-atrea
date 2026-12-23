@@ -11,6 +11,16 @@
           "host": "Anlæggets værtsnavn eller IP-adresse.",
           "port": "Anlæggets Modbus TCP-port."
         }
+      },
+      "reconfigure": {
+        "data": {
+          "host": "Vært",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "Anlæggets værtsnavn eller IP-adresse.",
+          "port": "Anlæggets Modbus TCP-port."
+        }
       }
     },
     "error": {
@@ -18,7 +28,8 @@
       "not_rd5": "Enheden svarer, men ikke som et Atrea-anlæg med RD5-styring."
     },
     "abort": {
-      "already_configured": "Enheden er allerede konfigureret"
+      "already_configured": "Enheden er allerede konfigureret",
+      "wrong_unit": "Der er et andet anlæg på denne adresse. Tilføj det som et nyt."
     }
   },
   "options": {
@@ -31,6 +42,8 @@
           "climate_sets_season": "Klimaentiteten kan skifte sæson"
         },
         "data_description": {
+          "indoor_temperature_entity": "Sensorens værdi sendes til anlægget. Lad feltet være tomt for ikke at sende noget.",
+          "outdoor_temperature_entity": "Sensorens værdi sendes til anlægget. Lad feltet være tomt for ikke at sende noget.",
           "climate_sets_season": "Fra: klimaentiteten tænder og slukker kun anlægget; skift sæson med entiteten »Sæson«. Til: »Opvarmning«, »Afkøling« og »Opvarm/køl« vælger fyringssæson, perioden uden for fyringssæson og T-ODA, også når en stemmeassistent eller en automatisering beder om det."
         }
       }
@@ -42,6 +55,9 @@
     },
     "write_failed": {
       "message": "Anlægget accepterede ikke ændringen: {error}"
+    },
+    "update_failed": {
+      "message": "Anlægget svarede ikke: {error}"
     }
   },
   "entity": {

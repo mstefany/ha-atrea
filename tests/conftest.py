@@ -11,9 +11,9 @@ from unittest.mock import PropertyMock, patch
 
 from modbus_connection.mock import MockModbusConnection, MockModbusUnit, WriteEvent
 import pytest
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
-from custom_components.atrea.const import DOMAIN
+from custom_components.atrea_modbus.const import DOMAIN
 from homeassistant.const import CONF_HOST, CONF_PORT
 from homeassistant.core import HomeAssistant
 
@@ -21,11 +21,6 @@ FIXTURES = Path(__file__).parent / "fixtures"
 SERIAL = "0A1234567"
 
 Writes = list[tuple[str, int, list[int] | list[bool]]]
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations: None) -> None:
-    """Let Home Assistant load the integration under test."""
 
 
 @pytest.fixture(autouse=True)
@@ -41,7 +36,7 @@ def all_entities_enabled() -> Generator[None]:
 @pytest.fixture(autouse=True)
 def no_settle_delay() -> Generator[None]:
     """The mock unit applies a write at once."""
-    with patch("custom_components.atrea.entity.WRITE_SETTLE_SECONDS", 0):
+    with patch("custom_components.atrea_modbus.entity.WRITE_SETTLE_SECONDS", 0):
         yield
 
 
@@ -79,9 +74,9 @@ def modbus(unit: MockModbusUnit) -> Generator[None]:
         yield unit
 
     with (
-        patch("custom_components.atrea.async_get_unit", return_value=unit),
+        patch("custom_components.atrea_modbus.async_get_unit", return_value=unit),
         patch(
-            "custom_components.atrea.config_flow.async_get_temporary_unit",
+            "custom_components.atrea_modbus.config_flow.async_get_temporary_unit",
             temporary_unit,
         ),
     ):
