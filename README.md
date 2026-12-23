@@ -85,7 +85,7 @@ source on the unit back to its own sensor. Otherwise it raises a sensor fault.
 | Climate | Target and room temperature. HVAC mode is off, or the season (heat = heating season, cool = non-heating season, heat/cool = automatic). By default the climate entity only switches the unit off and on, and the season changes through the season select; the option **Climate entity can change the season** lets heat, cool and heat/cool set it. Preset is the operating mode. Fan mode is the power level (R_5 units with two-zone operation). |
 | Select: operating mode, power level, season | The same settings as single entities, for automations |
 | Number: power | The power of units without fixed power levels. An R_5 unit without two-zone operation gets levels 1 to 9 (untested) |
-| Switch: weekly program | Hands control to the weekly program of the unit, or takes it back. Disabled by default: it is not tested on a real unit yet |
+| Switch: weekly program | Hands control to the weekly program of the unit, or takes it back. Disabled by default: switching it on applies the schedule stored in the unit, which Home Assistant cannot show |
 | Switch: heat storage electric heater 1 and 2 | For example to use photovoltaic surplus |
 | Number: heat storage targets, season changeover temperature | |
 | Sensors | Air temperatures, air flows, heat storage temperatures, current operating mode (what the unit runs now; it can differ from the operating mode select, for example under automatic), current season, forced state |
@@ -177,12 +177,13 @@ out its production number and its address.
 - Zones (zone 1, zone 2, both) are not in the integration yet. The library can
   request a zone, but the test unit has one zone, so nobody could test it.
 - Tried on the test unit: the modes and power levels, the season, the target
-  temperature, the heat storage targets, both reset buttons, sending the room
-  temperature (30 minutes as the only sender), and sending the outdoor
-  temperature (10 minutes; the unit followed each change within 30 seconds).
-- Not tried on a real unit: the weekly program switch, the heat storage
-  heater switches, the unit's fault when the outdoor value stops, and units
-  other than an R_5 with two-zone operation.
+  temperature, the heat storage targets, both reset buttons, the weekly program
+  switch (on, and back to manual), sending the room temperature (30 minutes as
+  the only sender), and sending the outdoor temperature (10 minutes; the unit
+  followed each change within 30 seconds).
+- Not tried on a real unit: the heat storage heater switches, the unit's fault
+  when the outdoor value stops, and units other than an R_5 with two-zone
+  operation.
 
 ## Languages
 
