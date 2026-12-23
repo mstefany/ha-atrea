@@ -206,6 +206,8 @@ TREE: dict[str, Any] = {
             "heat_pump_heating": name("Heat pump heating"),
             "heat_pump_cooling": name("Heat pump cooling"),
             "heat_pump_defrosting": name("Heat pump defrosting"),
+            "electric_heater_1_output": name("Heat storage electric heater 1 output"),
+            "electric_heater_2_output": name("Heat storage electric heater 2 output"),
         },
         "switch": {
             "weekly_program": name("Weekly program"),

@@ -1,5 +1,19 @@
 {
   "entity": {
+    "binary_sensor": {
+      "electric_heater_1_output": {
+        "default": "mdi:water-boiler-off",
+        "state": {
+          "on": "mdi:water-boiler"
+        }
+      },
+      "electric_heater_2_output": {
+        "default": "mdi:water-boiler-off",
+        "state": {
+          "on": "mdi:water-boiler"
+        }
+      }
+    },
     "climate": {
       "unit": {
         "default": "mdi:hvac"

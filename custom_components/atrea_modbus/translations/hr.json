@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Odmrzavanje dizalice topline"
+      },
+      "electric_heater_1_output": {
+        "name": "Električni grijač spremnika 1 – izlaz"
+      },
+      "electric_heater_2_output": {
+        "name": "Električni grijač spremnika 2 – izlaz"
       }
     },
     "switch": {

@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Dégivrage de la pompe à chaleur"
+      },
+      "electric_heater_1_output": {
+        "name": "Résistance électrique du ballon 1 – sortie"
+      },
+      "electric_heater_2_output": {
+        "name": "Résistance électrique du ballon 2 – sortie"
       }
     },
     "switch": {

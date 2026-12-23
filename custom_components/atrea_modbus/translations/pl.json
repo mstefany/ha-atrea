@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Odszranianie pompy ciepła"
+      },
+      "electric_heater_1_output": {
+        "name": "Grzałka elektryczna zasobnika 1 – wyjście"
+      },
+      "electric_heater_2_output": {
+        "name": "Grzałka elektryczna zasobnika 2 – wyjście"
       }
     },
     "switch": {

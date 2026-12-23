@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Обогрев тепловым насосом",
   "entity.binary_sensor.heat_pump_cooling.name": "Охлаждение тепловым насосом",
   "entity.binary_sensor.heat_pump_defrosting.name": "Оттаивание теплового насоса",
+  "entity.binary_sensor.electric_heater_1_output.name": "Электронагреватель 1 накопительного бака – выход",
+  "entity.binary_sensor.electric_heater_2_output.name": "Электронагреватель 2 накопительного бака – выход",
   "entity.switch.weekly_program.name": "Недельная программа",
   "entity.switch.electric_heater_1.name": "Электронагреватель 1 накопительного бака",
   "entity.switch.electric_heater_2.name": "Электронагреватель 2 накопительного бака",

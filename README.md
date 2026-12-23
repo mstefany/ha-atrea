@@ -89,7 +89,7 @@ source on the unit back to its own sensor. Otherwise it raises a sensor fault.
 | Switch: heat storage electric heater 1 and 2 | Asks the unit to run a heating rod, for example to use photovoltaic surplus. See [Electric heaters](#electric-heaters-of-the-heat-storage) |
 | Number: heat storage targets, season changeover temperature | |
 | Sensors | Air temperatures, air flows, heat storage temperatures, current operating mode (what the unit runs now; it can differ from the operating mode select, for example under automatic), current season, forced state |
-| Binary sensors | Fault (with the list of faults as an attribute), filter change, filter clogged, heat pump heating / cooling / defrosting, heat exchanger frozen / defrosting |
+| Binary sensors | Fault (with the list of faults as an attribute), filter change, filter clogged, heat pump heating / cooling / defrosting, heat exchanger frozen / defrosting, outputs of the heat storage electric heaters |
 | Buttons | Reset the filter change interval, reset alarms |
 
 Entities for parts that the unit does not have are not created.
@@ -104,7 +104,10 @@ of the unit shows up at the next poll.
 ### Electric heaters of the heat storage
 
 The two switches are requests. "On" does not mean that a heating rod draws
-power: the unit decides, by its service settings.
+power: the unit decides, by its service settings. The binary sensors
+**Heat storage electric heater 1 output** and **2 output** show whether the unit
+closed the output. If a relay after the output controls the power, for example
+for photovoltaic surplus, the rod may still draw nothing.
 
 - The unit switches a rod off when the top of the tank reaches the limit in
   service parameter 9.1.2. The rod can run again after the temperature drops by
@@ -138,6 +141,11 @@ itself within seconds of the next value; no reset is needed. A restart of the
 test Home Assistant left a gap of about 40 seconds, well under the limit. A
 Home Assistant that needs more than 90 seconds to start makes the unit show
 the fault for that time.
+
+The same happens with the outdoor temperature: after about 90 seconds the unit
+raises the outdoor sensor fault, and the outdoor temperature has no value. In
+a test of two minutes with this fault, the fans of the unit ran on unchanged.
+The fault cleared 3 seconds after the next value.
 
 - The integration never changes the service setting itself. It reads the
   setting when it starts; after you change it on the unit, reload the
@@ -193,13 +201,13 @@ out its production number and its address.
   request a zone, but the test unit has one zone, so nobody could test it.
 - Tried on the test unit: the modes and power levels, the season, the target
   temperature, the heat storage targets, both reset buttons, the weekly program
-  switch (on, and back to manual), the switch of heat storage heater 2, sending the room temperature (30 minutes as
-  the only sender), and sending the outdoor temperature (10 minutes; the unit
-  followed each change within 30 seconds).
+  switch (on, and back to manual), the switch of heat storage heater 2, sending
+  the room temperature (30 minutes as the only sender), sending the outdoor
+  temperature (10 minutes; the unit followed each change within 30 seconds),
+  and the unit's fault when the outdoor value stops.
 - The switch of heat storage heater 1 had no effect on the test unit, see
   [Electric heaters](#electric-heaters-of-the-heat-storage).
-- Not tried on a real unit: the unit's fault when the outdoor value stops, and
-  units other than an R_5 with two-zone operation.
+- Not tried on a real unit: units other than an R_5 with two-zone operation.
 
 ## Languages
 

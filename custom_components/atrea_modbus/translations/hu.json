@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Hőszivattyú leolvasztása"
+      },
+      "electric_heater_1_output": {
+        "name": "Tároló 1. elektromos fűtőbetétje – kimenet"
+      },
+      "electric_heater_2_output": {
+        "name": "Tároló 2. elektromos fűtőbetétje – kimenet"
       }
     },
     "switch": {

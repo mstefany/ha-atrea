@@ -106,6 +106,24 @@ BINARY_SENSORS: tuple[AtreaBinarySensorEntityDescription, ...] = (
         value_fn=lambda d: d.alarms.heat_pump_defrosting,
         exists_fn=_has_heat_pump,
     ),
+    # What the unit makes of the heater switches, which are requests. No device
+    # class: a relay after the output may still keep the rod without power.
+    AtreaBinarySensorEntityDescription(
+        key="electric_heater_1_output",
+        translation_key="electric_heater_1_output",
+        component="outputs",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda d: d.outputs.tz_r1 if d.tz_inputs else d.outputs.rg_r1,
+        exists_fn=lambda d: d.heat_storage is not None,
+    ),
+    AtreaBinarySensorEntityDescription(
+        key="electric_heater_2_output",
+        translation_key="electric_heater_2_output",
+        component="outputs",
+        entity_category=EntityCategory.DIAGNOSTIC,
+        value_fn=lambda d: d.outputs.tz_r2 if d.tz_inputs else d.outputs.rg_r2,
+        exists_fn=lambda d: d.heat_storage is not None,
+    ),
 )
 
 

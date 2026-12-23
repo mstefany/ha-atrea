@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Varmepumpe varmer",
   "entity.binary_sensor.heat_pump_cooling.name": "Varmepumpe køler",
   "entity.binary_sensor.heat_pump_defrosting.name": "Afrimning af varmepumpe",
+  "entity.binary_sensor.electric_heater_1_output.name": "Elvarmelegeme 1 i akkumuleringstanken – udgang",
+  "entity.binary_sensor.electric_heater_2_output.name": "Elvarmelegeme 2 i akkumuleringstanken – udgang",
   "entity.switch.weekly_program.name": "Ugeprogram",
   "entity.switch.electric_heater_1.name": "Elvarmelegeme 1 i akkumuleringstanken",
   "entity.switch.electric_heater_2.name": "Elvarmelegeme 2 i akkumuleringstanken",

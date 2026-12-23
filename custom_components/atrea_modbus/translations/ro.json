@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Degivrare pompă de căldură"
+      },
+      "electric_heater_1_output": {
+        "name": "Rezistență electrică 1 a rezervorului – ieșire"
+      },
+      "electric_heater_2_output": {
+        "name": "Rezistență electrică 2 a rezervorului – ieșire"
       }
     },
     "switch": {

@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Siltumsūknis silda",
   "entity.binary_sensor.heat_pump_cooling.name": "Siltumsūknis dzesē",
   "entity.binary_sensor.heat_pump_defrosting.name": "Siltumsūkņa atkausēšana",
+  "entity.binary_sensor.electric_heater_1_output.name": "Akumulācijas tvertnes elektriskais sildītājs 1 – izeja",
+  "entity.binary_sensor.electric_heater_2_output.name": "Akumulācijas tvertnes elektriskais sildītājs 2 – izeja",
   "entity.switch.weekly_program.name": "Nedēļas programma",
   "entity.switch.electric_heater_1.name": "Akumulācijas tvertnes elektriskais sildītājs 1",
   "entity.switch.electric_heater_2.name": "Akumulācijas tvertnes elektriskais sildītājs 2",

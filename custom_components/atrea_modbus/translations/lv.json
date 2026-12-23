@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Siltumsūkņa atkausēšana"
+      },
+      "electric_heater_1_output": {
+        "name": "Akumulācijas tvertnes elektriskais sildītājs 1 – izeja"
+      },
+      "electric_heater_2_output": {
+        "name": "Akumulācijas tvertnes elektriskais sildītājs 2 – izeja"
       }
     },
     "switch": {

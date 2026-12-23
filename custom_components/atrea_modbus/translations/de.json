@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Abtauen der Wärmepumpe"
+      },
+      "electric_heater_1_output": {
+        "name": "Speicher-Heizstab 1 – Ausgang"
+      },
+      "electric_heater_2_output": {
+        "name": "Speicher-Heizstab 2 – Ausgang"
       }
     },
     "switch": {

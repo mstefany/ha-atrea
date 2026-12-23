@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Hőszivattyú fűt",
   "entity.binary_sensor.heat_pump_cooling.name": "Hőszivattyú hűt",
   "entity.binary_sensor.heat_pump_defrosting.name": "Hőszivattyú leolvasztása",
+  "entity.binary_sensor.electric_heater_1_output.name": "Tároló 1. elektromos fűtőbetétje – kimenet",
+  "entity.binary_sensor.electric_heater_2_output.name": "Tároló 2. elektromos fűtőbetétje – kimenet",
   "entity.switch.weekly_program.name": "Heti program",
   "entity.switch.electric_heater_1.name": "Tároló 1. elektromos fűtőbetétje",
   "entity.switch.electric_heater_2.name": "Tároló 2. elektromos fűtőbetétje",

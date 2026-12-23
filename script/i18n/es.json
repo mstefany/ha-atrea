@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Bomba de calor calentando",
   "entity.binary_sensor.heat_pump_cooling.name": "Bomba de calor enfriando",
   "entity.binary_sensor.heat_pump_defrosting.name": "Desescarche de la bomba de calor",
+  "entity.binary_sensor.electric_heater_1_output.name": "Resistencia eléctrica del acumulador 1 – salida",
+  "entity.binary_sensor.electric_heater_2_output.name": "Resistencia eléctrica del acumulador 2 – salida",
   "entity.switch.weekly_program.name": "Programa semanal",
   "entity.switch.electric_heater_1.name": "Resistencia eléctrica del acumulador 1",
   "entity.switch.electric_heater_2.name": "Resistencia eléctrica del acumulador 2",

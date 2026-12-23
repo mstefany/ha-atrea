@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Desescarche de la bomba de calor"
+      },
+      "electric_heater_1_output": {
+        "name": "Resistencia eléctrica del acumulador 1 – salida"
+      },
+      "electric_heater_2_output": {
+        "name": "Resistencia eléctrica del acumulador 2 – salida"
       }
     },
     "switch": {

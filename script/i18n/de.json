@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Wärmepumpe heizt",
   "entity.binary_sensor.heat_pump_cooling.name": "Wärmepumpe kühlt",
   "entity.binary_sensor.heat_pump_defrosting.name": "Abtauen der Wärmepumpe",
+  "entity.binary_sensor.electric_heater_1_output.name": "Speicher-Heizstab 1 – Ausgang",
+  "entity.binary_sensor.electric_heater_2_output.name": "Speicher-Heizstab 2 – Ausgang",
   "entity.switch.weekly_program.name": "Wochenprogramm",
   "entity.switch.electric_heater_1.name": "Speicher-Heizstab 1",
   "entity.switch.electric_heater_2.name": "Speicher-Heizstab 2",

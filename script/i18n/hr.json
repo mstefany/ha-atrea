@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Dizalica topline grije",
   "entity.binary_sensor.heat_pump_cooling.name": "Dizalica topline hladi",
   "entity.binary_sensor.heat_pump_defrosting.name": "Odmrzavanje dizalice topline",
+  "entity.binary_sensor.electric_heater_1_output.name": "Električni grijač spremnika 1 – izlaz",
+  "entity.binary_sensor.electric_heater_2_output.name": "Električni grijač spremnika 2 – izlaz",
   "entity.switch.weekly_program.name": "Tjedni program",
   "entity.switch.electric_heater_1.name": "Električni grijač spremnika 1",
   "entity.switch.electric_heater_2.name": "Električni grijač spremnika 2",

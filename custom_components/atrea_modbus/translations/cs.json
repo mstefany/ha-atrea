@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Odmrazování tepelného čerpadla"
+      },
+      "electric_heater_1_output": {
+        "name": "Elektrická patrona zásobníku 1 – výstup"
+      },
+      "electric_heater_2_output": {
+        "name": "Elektrická patrona zásobníku 2 – výstup"
       }
     },
     "switch": {

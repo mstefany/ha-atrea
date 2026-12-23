@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Tepelné čerpadlo kúri",
   "entity.binary_sensor.heat_pump_cooling.name": "Tepelné čerpadlo chladí",
   "entity.binary_sensor.heat_pump_defrosting.name": "Odmrazovanie tepelného čerpadla",
+  "entity.binary_sensor.electric_heater_1_output.name": "Elektrická patróna zásobníka 1 – výstup",
+  "entity.binary_sensor.electric_heater_2_output.name": "Elektrická patróna zásobníka 2 – výstup",
   "entity.switch.weekly_program.name": "Týždenný program",
   "entity.switch.electric_heater_1.name": "Elektrická patróna zásobníka 1",
   "entity.switch.electric_heater_2.name": "Elektrická patróna zásobníka 2",

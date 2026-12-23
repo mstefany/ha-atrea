@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Pompa ciepła grzeje",
   "entity.binary_sensor.heat_pump_cooling.name": "Pompa ciepła chłodzi",
   "entity.binary_sensor.heat_pump_defrosting.name": "Odszranianie pompy ciepła",
+  "entity.binary_sensor.electric_heater_1_output.name": "Grzałka elektryczna zasobnika 1 – wyjście",
+  "entity.binary_sensor.electric_heater_2_output.name": "Grzałka elektryczna zasobnika 2 – wyjście",
   "entity.switch.weekly_program.name": "Program tygodniowy",
   "entity.switch.electric_heater_1.name": "Grzałka elektryczna zasobnika 1",
   "entity.switch.electric_heater_2.name": "Grzałka elektryczna zasobnika 2",

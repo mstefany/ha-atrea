@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Отопление с термопомпа",
   "entity.binary_sensor.heat_pump_cooling.name": "Охлаждане с термопомпа",
   "entity.binary_sensor.heat_pump_defrosting.name": "Размразяване на термопомпата",
+  "entity.binary_sensor.electric_heater_1_output.name": "Електрически нагревател 1 на акумулиращия съд – изход",
+  "entity.binary_sensor.electric_heater_2_output.name": "Електрически нагревател 2 на акумулиращия съд – изход",
   "entity.switch.weekly_program.name": "Седмична програма",
   "entity.switch.electric_heater_1.name": "Електрически нагревател 1 на акумулиращия съд",
   "entity.switch.electric_heater_2.name": "Електрически нагревател 2 на акумулиращия съд",

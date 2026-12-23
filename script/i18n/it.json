@@ -113,6 +113,8 @@
   "entity.binary_sensor.heat_pump_heating.name": "Pompa di calore in riscaldamento",
   "entity.binary_sensor.heat_pump_cooling.name": "Pompa di calore in raffrescamento",
   "entity.binary_sensor.heat_pump_defrosting.name": "Sbrinamento della pompa di calore",
+  "entity.binary_sensor.electric_heater_1_output.name": "Resistenza elettrica dell'accumulo 1 – uscita",
+  "entity.binary_sensor.electric_heater_2_output.name": "Resistenza elettrica dell'accumulo 2 – uscita",
   "entity.switch.weekly_program.name": "Programma settimanale",
   "entity.switch.electric_heater_1.name": "Resistenza elettrica dell'accumulo 1",
   "entity.switch.electric_heater_2.name": "Resistenza elettrica dell'accumulo 2",

@@ -71,6 +71,39 @@ async def test_device_and_states(hass: HomeAssistant, loaded: MockConfigEntry) -
     assert state(hass, f"number.{P}_heat_storage_top_target_temperature") == "48.0"
 
 
+async def test_heater_output_can_differ_from_its_switch(
+    hass: HomeAssistant, unit: MockModbusUnit, loaded: MockConfigEntry
+) -> None:
+    output_1 = f"binary_sensor.{P}_heat_storage_electric_heater_1_output"
+    output_2 = f"binary_sensor.{P}_heat_storage_electric_heater_2_output"
+    assert state(hass, output_1) == "off"
+    assert state(hass, output_2) == "on"
+
+    # The unit takes the request and does not close the output.
+    await call(hass, "switch", "turn_on", f"switch.{P}_heat_storage_electric_heater_1")
+    assert state(hass, f"switch.{P}_heat_storage_electric_heater_1") == "on"
+    assert state(hass, output_1) == "off"
+
+    unit.coil[10230] = True
+    await loaded.runtime_data.readings.async_refresh()
+    await hass.async_block_till_done()
+    assert state(hass, output_1) == "on"
+
+
+async def test_heater_outputs_of_the_rg_board(
+    hass: HomeAssistant, unit: MockModbusUnit, entry: MockConfigEntry
+) -> None:
+    unit.discrete[10210] = True
+    unit.discrete[10212] = False
+    unit.coil[10220], unit.coil[10221] = True, False
+    unit.coil[10230], unit.coil[10231] = False, True
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    output = f"binary_sensor.{P}_heat_storage_electric_heater"
+    assert state(hass, f"{output}_1_output") == "on"
+    assert state(hass, f"{output}_2_output") == "off"
+
+
 async def test_unit_without_heat_storage_has_no_storage_entities(
     hass: HomeAssistant, unit: MockModbusUnit, entry: MockConfigEntry
 ) -> None:

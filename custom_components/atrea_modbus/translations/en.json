@@ -277,6 +277,12 @@
       },
       "heat_pump_defrosting": {
         "name": "Heat pump defrosting"
+      },
+      "electric_heater_1_output": {
+        "name": "Heat storage electric heater 1 output"
+      },
+      "electric_heater_2_output": {
+        "name": "Heat storage electric heater 2 output"
       }
     },
     "switch": {
