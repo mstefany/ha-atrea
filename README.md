@@ -86,7 +86,7 @@ source on the unit back to its own sensor. Otherwise it raises a sensor fault.
 | Select: operating mode, power level, season | The same settings as single entities, for automations |
 | Number: power | The power of units without fixed power levels. An R_5 unit without two-zone operation gets levels 1 to 9 (untested) |
 | Switch: weekly program | Hands control to the weekly program of the unit, or takes it back. Disabled by default: switching it on applies the schedule stored in the unit, which Home Assistant cannot show |
-| Switch: heat storage electric heater 1 and 2 | For example to use photovoltaic surplus |
+| Switch: heat storage electric heater 1 and 2 | Asks the unit to run a heating rod, for example to use photovoltaic surplus. See [Electric heaters](#electric-heaters-of-the-heat-storage) |
 | Number: heat storage targets, season changeover temperature | |
 | Sensors | Air temperatures, air flows, heat storage temperatures, current operating mode (what the unit runs now; it can differ from the operating mode select, for example under automatic), current season, forced state |
 | Binary sensors | Fault (with the list of faults as an attribute), filter change, filter clogged, heat pump heating / cooling / defrosting, heat exchanger frozen / defrosting |
@@ -100,6 +100,21 @@ The integration polls the unit. It reads temperatures, air flows, modes and
 alarms every 30 seconds, and settings every 5 minutes. After a change from
 Home Assistant it reads the unit again at once. A change on the control panel
 of the unit shows up at the next poll.
+
+### Electric heaters of the heat storage
+
+The two switches are requests. "On" does not mean that a heating rod draws
+power: the unit decides, by its service settings.
+
+- The unit switches a rod off when the top of the tank reaches the limit in
+  service parameter 9.1.2. The rod can run again after the temperature drops by
+  the value of 9.4.10. On the test unit these are 70 °C and 5 °C.
+- On the test unit, the output for heater 2 follows its switch within a second.
+  The input of that heater (9.1.22) is set up for photovoltaic power.
+- On the same unit, the output for heater 1 did not close in the 14 seconds of
+  the test, although the unit took the request. The input of that heater
+  (9.1.21) is set up to block it, not for photovoltaic power. That is the
+  likely reason; it is not confirmed.
 
 ### Changes under the weekly program
 
@@ -134,8 +149,8 @@ the fault for that time.
 ## Example: use photovoltaic surplus
 
 This automation heats the storage tank while the house exports power. Replace
-the entity IDs with yours. The heater switches are not tried on a real unit yet
-(see [Known limitations](#known-limitations)): watch the unit the first time.
+the entity IDs with yours, and check first that your unit follows the switch
+(see [Electric heaters](#electric-heaters-of-the-heat-storage)).
 
 ```yaml
 alias: Heat the storage tank with surplus
@@ -153,7 +168,7 @@ triggers:
 actions:
   - action: "switch.turn_{{ 'on' if trigger.id == 'surplus' else 'off' }}"
     target:
-      entity_id: switch.atrea_duplex_r_5_heat_storage_electric_heater_1
+      entity_id: switch.atrea_duplex_r_5_heat_storage_electric_heater_2
 mode: single
 ```
 
@@ -178,12 +193,13 @@ out its production number and its address.
   request a zone, but the test unit has one zone, so nobody could test it.
 - Tried on the test unit: the modes and power levels, the season, the target
   temperature, the heat storage targets, both reset buttons, the weekly program
-  switch (on, and back to manual), sending the room temperature (30 minutes as
+  switch (on, and back to manual), the switch of heat storage heater 2, sending the room temperature (30 minutes as
   the only sender), and sending the outdoor temperature (10 minutes; the unit
   followed each change within 30 seconds).
-- Not tried on a real unit: the heat storage heater switches, the unit's fault
-  when the outdoor value stops, and units other than an R_5 with two-zone
-  operation.
+- The switch of heat storage heater 1 had no effect on the test unit, see
+  [Electric heaters](#electric-heaters-of-the-heat-storage).
+- Not tried on a real unit: the unit's fault when the outdoor value stops, and
+  units other than an R_5 with two-zone operation.
 
 ## Languages
 
