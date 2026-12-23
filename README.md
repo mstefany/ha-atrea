@@ -114,10 +114,12 @@ for photovoltaic surplus, the rod may still draw nothing.
   the value of 9.4.10. On the test unit these are 70 °C and 5 °C.
 - On the test unit, the output for heater 2 follows its switch within a second.
   The input of that heater (9.1.22) is set up for photovoltaic power.
-- On the same unit, the output for heater 1 did not close in the 14 seconds of
+- On the same unit, the output for heater 1 stayed open for the 55 seconds of
   the test, although the unit took the request. The input of that heater
-  (9.1.21) is set up to block it, not for photovoltaic power. That is the
-  likely reason; it is not confirmed.
+  (9.1.21) has the function "block SP1", and nothing blocked it at that time:
+  the input was closed and the low tariff was on. So the switch seems to work
+  only for a heater whose input is set up for photovoltaic power. Another
+  possible reason is that the tank was warm enough (46.8 °C, target 47 °C).
 
 ### Changes under the weekly program
 
