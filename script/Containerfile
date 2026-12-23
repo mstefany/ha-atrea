@@ -1,5 +1,6 @@
 # The image for script/test.sh: the dependencies stay in it, so a test run
 # does not install them again. It is rebuilt when requirements_test.txt changes.
 FROM docker.io/library/python:3.14-slim
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 COPY requirements_test.txt /tmp/
-RUN pip install -q --root-user-action=ignore --disable-pip-version-check -r /tmp/requirements_test.txt
+RUN uv pip install -q --system --no-cache -r /tmp/requirements_test.txt
