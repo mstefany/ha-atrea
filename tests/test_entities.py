@@ -5,7 +5,7 @@ from __future__ import annotations
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from atrea_modbus.rd5 import OperatingMode
+from atrea_modbus.rd5 import AtreaRD5, OperatingMode
 from modbus_connection import IllegalDataAddressError, ModbusTimeoutError
 from modbus_connection.mock import MockModbusUnit
 import pytest
@@ -17,7 +17,7 @@ from custom_components.atrea_modbus.diagnostics import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
-from homeassistant.helpers import device_registry as dr
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from .conftest import SERIAL, Writes
 
@@ -71,23 +71,36 @@ async def test_device_and_states(hass: HomeAssistant, loaded: MockConfigEntry) -
     assert state(hass, f"number.{P}_heat_storage_top_target_temperature") == "48.0"
 
 
-async def test_heater_output_can_differ_from_its_switch(
-    hass: HomeAssistant, unit: MockModbusUnit, loaded: MockConfigEntry
+async def test_heater_the_unit_controls_has_an_output_and_no_switch(
+    hass: HomeAssistant,
+    unit: MockModbusUnit,
+    loaded: MockConfigEntry,
+    entity_registry: er.EntityRegistry,
 ) -> None:
-    output_1 = f"binary_sensor.{P}_heat_storage_electric_heater_1_output"
-    output_2 = f"binary_sensor.{P}_heat_storage_electric_heater_2_output"
-    assert state(hass, output_1) == "off"
-    assert state(hass, output_2) == "on"
+    heater = f"{P}_heat_storage_electric_heater"
+    # Input 1 blocks its heater, input 2 is set up for photovoltaic power.
+    assert hass.states.get(f"switch.{heater}_1") is None
+    assert state(hass, f"switch.{heater}_2") == "on"
+    assert state(hass, f"binary_sensor.{heater}_1_output") == "off"
+    assert state(hass, f"binary_sensor.{heater}_2_output") == "on"
 
-    # The unit takes the request and does not close the output.
-    await call(hass, "switch", "turn_on", f"switch.{P}_heat_storage_electric_heater_1")
-    assert state(hass, f"switch.{P}_heat_storage_electric_heater_1") == "on"
-    assert state(hass, output_1) == "off"
-
-    unit.coil[10230] = True
-    await loaded.runtime_data.readings.async_refresh()
+    # The functions change in the service menu, and the user reloads.
+    unit.holding[12923], unit.holding[12924] = 3, 0
+    assert await hass.config_entries.async_reload(loaded.entry_id)
     await hass.async_block_till_done()
-    assert state(hass, output_1) == "on"
+    assert state(hass, f"switch.{heater}_1") == "off"
+    assert hass.states.get(f"switch.{heater}_2") is None
+    assert entity_registry.async_get(f"switch.{heater}_2") is None
+
+
+async def test_heater_switches_of_a_unit_that_does_not_tell_the_function(
+    hass: HomeAssistant, entry: MockConfigEntry
+) -> None:
+    with patch.object(AtreaRD5, "heater_takes_requests", return_value=None):
+        assert await hass.config_entries.async_setup(entry.entry_id)
+        await hass.async_block_till_done()
+    assert state(hass, f"switch.{P}_heat_storage_electric_heater_1") == "off"
+    assert state(hass, f"switch.{P}_heat_storage_electric_heater_2") == "on"
 
 
 async def test_heater_outputs_of_the_rg_board(

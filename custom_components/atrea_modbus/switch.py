@@ -8,9 +8,12 @@ from typing import Any
 
 from atrea_modbus.rd5 import AtreaRD5
 from homeassistant.components.switch import SwitchEntity, SwitchEntityDescription
+from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
+from .const import DOMAIN
 from .coordinator import AtreaConfigEntry
 from .entity import AtreaEntity, AtreaEntityDescription
 
@@ -31,6 +34,17 @@ def _write_heater(device: AtreaRD5, field: str, value: bool) -> Awaitable[None]:
     return device.heat_storage.write(field, value)
 
 
+def _heater_is_switchable(device: AtreaRD5, number: int) -> bool:
+    """Whether the unit acts on a request for this heater.
+
+    A unit that does not tell gets the switch.
+    """
+    return (
+        device.heat_storage is not None
+        and device.heater_takes_requests(number) is not False
+    )
+
+
 SWITCHES: tuple[AtreaSwitchEntityDescription, ...] = (
     AtreaSwitchEntityDescription(
         key="weekly_program",
@@ -48,7 +62,7 @@ SWITCHES: tuple[AtreaSwitchEntityDescription, ...] = (
         component="heat_storage",
         value_fn=lambda d: d.heat_storage.electric_heater_1 if d.heat_storage else None,
         write_fn=lambda d, value: _write_heater(d, "electric_heater_1", value),
-        exists_fn=lambda d: d.heat_storage is not None,
+        exists_fn=lambda d: _heater_is_switchable(d, 1),
     ),
     AtreaSwitchEntityDescription(
         key="electric_heater_2",
@@ -56,7 +70,7 @@ SWITCHES: tuple[AtreaSwitchEntityDescription, ...] = (
         component="heat_storage",
         value_fn=lambda d: d.heat_storage.electric_heater_2 if d.heat_storage else None,
         write_fn=lambda d, value: _write_heater(d, "electric_heater_2", value),
-        exists_fn=lambda d: d.heat_storage is not None,
+        exists_fn=lambda d: _heater_is_switchable(d, 2),
     ),
 )
 
@@ -68,6 +82,16 @@ async def async_setup_entry(
 ) -> None:
     """Set up the switches."""
     runtime_data = entry.runtime_data
+    # A heater switch goes away when the function of its input changes on the
+    # unit, so do not leave it behind as unavailable.
+    registry = er.async_get(hass)
+    for description in SWITCHES:
+        if not description.exists_fn(runtime_data.device) and (
+            entity_id := registry.async_get_entity_id(
+                Platform.SWITCH, DOMAIN, f"{runtime_data.unique_id}_{description.key}"
+            )
+        ):
+            registry.async_remove(entity_id)
     async_add_entities(
         AtreaSwitch(runtime_data, description)
         for description in SWITCHES

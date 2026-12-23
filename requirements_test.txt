@@ -3,7 +3,7 @@
 # extra pins the Bluetooth libraries that the fixtures of the package need.
 pytest-homeassistant[bluetooth]==2026.12.3
 # The version in the manifest of this integration.
-atrea-modbus==0.1.0
+atrea-modbus==0.2.0
 # The versions in the manifest of the modbus integration of that release.
 modbus-connection[tmodbus]==4.12.8
 pymodbus==3.13.1

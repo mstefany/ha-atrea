@@ -86,7 +86,7 @@ source on the unit back to its own sensor. Otherwise it raises a sensor fault.
 | Select: operating mode, power level, season | The same settings as single entities, for automations |
 | Number: power | The power of units without fixed power levels. An R_5 unit without two-zone operation gets levels 1 to 9 (untested) |
 | Switch: weekly program | Hands control to the weekly program of the unit, or takes it back. Disabled by default: switching it on applies the schedule stored in the unit, which Home Assistant cannot show |
-| Switch: heat storage electric heater 1 and 2 | Asks the unit to run a heating rod, for example to use photovoltaic surplus. See [Electric heaters](#electric-heaters-of-the-heat-storage) |
+| Switch: heat storage electric heater 1 and 2 | Asks the unit to run a heating rod, for example to use photovoltaic surplus. Only for heaters that take requests, see [Electric heaters](#electric-heaters-of-the-heat-storage) |
 | Number: heat storage targets, season changeover temperature | |
 | Sensors | Air temperatures, air flows, heat storage temperatures, current operating mode (what the unit runs now; it can differ from the operating mode select, for example under automatic), current season, forced state |
 | Binary sensors | Fault (with the list of faults as an attribute), filter change, filter clogged, heat pump heating / cooling / defrosting, heat exchanger frozen / defrosting, outputs of the heat storage electric heaters |
@@ -103,23 +103,22 @@ of the unit shows up at the next poll.
 
 ### Electric heaters of the heat storage
 
-The two switches are requests. "On" does not mean that a heating rod draws
-power: the unit decides, by its service settings. The binary sensors
-**Heat storage electric heater 1 output** and **2 output** show whether the unit
-closed the output. If a relay after the output controls the power, for example
-for photovoltaic surplus, the rod may still draw nothing.
+The unit switches a heating rod when its input on the extension board closes, or
+when it gets a request over Modbus. It takes requests only for a rod whose input
+has a photovoltaic function (Czech panel: "FTV" or "FTV nezávislá"). The
+service parameters are 9.1.21 for heater 1 and 9.1.22 for heater 2.
 
+- The integration reads these parameters and offers a switch only for a heater
+  that takes requests. With another function, for example "block SP1", the unit
+  controls the heater itself. Reload the integration after a change on the unit.
+- Take care when you change the function: with a photovoltaic function, a closed
+  input switches the rod on at once, without a request.
+- The binary sensors **Heat storage electric heater 1 output** and **2 output**
+  show whether the unit closed the output. They are there for both heaters. If a
+  relay after the output controls the power, the rod may still draw nothing.
 - The unit switches a rod off when the top of the tank reaches the limit in
   service parameter 9.1.2. The rod can run again after the temperature drops by
   the value of 9.4.10. On the test unit these are 70 °C and 5 °C.
-- On the test unit, the output for heater 2 follows its switch within a second.
-  The input of that heater (9.1.22) is set up for photovoltaic power.
-- On the same unit, the output for heater 1 stayed open for the 55 seconds of
-  the test, although the unit took the request. The input of that heater
-  (9.1.21) has the function "block SP1", and nothing blocked it at that time:
-  the input was closed and the low tariff was on. So the switch seems to work
-  only for a heater whose input is set up for photovoltaic power. Another
-  possible reason is that the tank was warm enough (46.8 °C, target 47 °C).
 
 ### Changes under the weekly program
 
@@ -159,7 +158,7 @@ The fault cleared 3 seconds after the next value.
 ## Example: use photovoltaic surplus
 
 This automation heats the storage tank while the house exports power. Replace
-the entity IDs with yours, and check first that your unit follows the switch
+the entity IDs with yours, and check that the heater has a switch
 (see [Electric heaters](#electric-heaters-of-the-heat-storage)).
 
 ```yaml
@@ -207,8 +206,6 @@ out its production number and its address.
   the room temperature (30 minutes as the only sender), sending the outdoor
   temperature (10 minutes; the unit followed each change within 30 seconds),
   and the unit's fault when the outdoor value stops.
-- The switch of heat storage heater 1 had no effect on the test unit, see
-  [Electric heaters](#electric-heaters-of-the-heat-storage).
 - Not tried on a real unit: units other than an R_5 with two-zone operation.
 
 ## Languages

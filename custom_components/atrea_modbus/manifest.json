@@ -11,6 +11,6 @@
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/mstefany/ha-atrea/issues",
   "loggers": ["modbus_connection", "tmodbus"],
-  "requirements": ["atrea-modbus==0.1.0"],
-  "version": "0.2.0"
+  "requirements": ["atrea-modbus==0.2.0"],
+  "version": "0.3.0"
 }
