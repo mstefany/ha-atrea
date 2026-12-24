@@ -230,7 +230,8 @@ python script/gen_translations.py  # write translations/*.json from script/i18n
 sh script/test.sh                  # lint and test in a Python container
 ```
 
-GitHub runs the tests, ruff, the HACS check and hassfest on every push. The
+Changes go to `main` through a pull request. GitHub runs the tests, ruff, the
+HACS check and hassfest on every pull request. The
 [quality scale](https://contributors.home-assistant.io/core/quality-scale/) of
 Home Assistant has no tiers for custom integrations, but this one follows its
 rules; `custom_components/atrea_modbus/quality_scale.yaml` tracks them.

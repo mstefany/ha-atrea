@@ -1,0 +1,44 @@
+name: Report about a unit
+description: Tell how the integration works with your unit, also when everything works
+labels: [new-unit]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        So far only one DUPLEX RB5 is tested, so every report helps. You can write in English, Czech or Slovak. Issues are public: leave out the production number of the unit.
+  - type: input
+    id: model
+    attributes:
+      label: Unit
+      description: The model from the type plate, and what is connected to it (heat pump, heat storage tank, second zone).
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware of the unit
+      placeholder: 2.03.41
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Settings > Devices & services > Atrea Modbus > menu > Download diagnostics. Drag the file
+        here. It becomes a test, so later versions keep working with your unit.
+    validations:
+      required: true
+  - type: textarea
+    id: panel
+    attributes:
+      label: What the control panel showed at that time
+      description: Mode, power, temperatures and season. This shows whether the values are read correctly.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What works, and what does not?
+    validations:
+      required: true

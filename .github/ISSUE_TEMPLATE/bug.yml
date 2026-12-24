@@ -1,0 +1,62 @@
+name: Problem
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in English, Czech or Slovak. Issues are public: leave out passwords, addresses and the production number of the unit.
+        Units with **aMotion** control are not supported.
+  - type: input
+    id: model
+    attributes:
+      label: Unit
+      description: The model, and what is connected to it (heat pump, heat storage tank, second zone).
+      placeholder: DUPLEX RB5 with a heat pump
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmware of the unit
+      description: The device page in Home Assistant shows it.
+      placeholder: 2.03.41
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of this integration
+      placeholder: 0.3.0
+    validations:
+      required: true
+  - type: input
+    id: ha_version
+    attributes:
+      label: Version of Home Assistant
+      placeholder: 2026.12.3
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what did you expect?
+      description: Name the entities, and say what the control panel of the unit shows at the same time.
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics
+      description: >-
+        Settings > Devices & services > Atrea Modbus > menu > Download diagnostics. Drag the file
+        here. It has the registers of the unit, without its production number and address. If the
+        integration cannot be set up, write that instead.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: Lines about atrea_modbus or modbus from Settings > System > Logs, if there are any.
+      render: text
