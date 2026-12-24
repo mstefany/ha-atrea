@@ -9,7 +9,7 @@ podman build -q -t localhost/ha-atrea-test -f script/Containerfile . >/dev/null
 # a copy with plain permissions.
 podman run --rm -v "$(pwd -W 2>/dev/null || pwd):/work:ro" localhost/ha-atrea-test sh -c '
   mkdir /tmp/work && cd /work &&
-  cp -r custom_components script tests pyproject.toml /tmp/work/ && cd /tmp/work &&
+  cp -r custom_components script tests pyproject.toml requirements_test.txt /tmp/work/ && cd /tmp/work &&
   find . -type f -exec chmod 644 {} + &&
   ruff check . && ruff format --check . &&
   python -m pytest -q -n 4 -p no:cacheprovider --cov --cov-report term-missing "$@"

@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    # A bad release is usually found within days.
+    cooldown:
+      default-days: 7
+  # No updates for pip: requirements_test.txt follows one Home Assistant release
+  # and the manifests of that release, so its versions change together.

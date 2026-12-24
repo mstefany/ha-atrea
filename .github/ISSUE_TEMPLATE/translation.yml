@@ -1,0 +1,23 @@
+name: Translation
+description: Correct a text in one of the languages
+labels: [translation]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+    validations:
+      required: true
+  - type: textarea
+    id: texts
+    attributes:
+      label: Texts
+      description: For each text, write what it says now and what it should say.
+    validations:
+      required: true
+  - type: checkboxes
+    id: native
+    attributes:
+      label: Your knowledge of the language
+      options:
+        - label: I am a native speaker
